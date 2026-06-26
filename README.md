@@ -1,95 +1,52 @@
-# Portfolio Analytics API
+# 👋 Hi, I'm Sai Shishir Koppula
 
-A small but real ASP.NET Core 8 Web API for tracking investment portfolios and
-computing analytics on them - market value, unrealized P/L, return %, and
-allocation by asset class. Built to be the kind of data-heavy backend an
-investment-analytics product runs on.
+**ML & Backend Engineer · MS Computer Science @ UNT (May 2026)**
+🌐 https://shishirkoppula.vercel.app
 
-Built with **C#, ASP.NET Core 8, Entity Framework Core 8, and SQL (SQLite locally,
-SQL Server with a one-line provider swap).**
+---
 
-## What it does
+Most new grads talk about building things. I ship them, then keep them running.
 
-- Model portfolios and their positions (symbol, asset class, quantity, cost basis, price)
-- Persist them through EF Core with a real relational schema and migrations
-- Compute portfolio analytics in a service layer: market value, cost basis,
-  unrealized P/L, return %, and percentage allocation by asset class
-- Expose everything as a REST API documented with Swagger
+I build ML and backend systems in Python — RAG, NLP, and the APIs that serve them. My favorite kind of work is the unglamorous part: the bug you only catch because you were actually measuring.
 
-## Run it (about 5 minutes)
+**Case in point — DocPilot:** I built an eval harness to score answer quality against a curated Q/A set. That harness is how I caught a silent embedding-model deprecation from a stack trace, swapped the config, and re-indexed the whole corpus to bring retrieval back. Most people never find that bug because they never built the thing that surfaces it.
 
-You need the .NET 8 SDK (`dotnet --version` should print 8.x).
+I work with LLM APIs, RAG, and agentic workflows because that's where the hard problems are right now — not because it's trendy.
 
-```bash
-# 1. install the EF CLI once (if you don't have it)
-dotnet tool install --global dotnet-ef
+---
 
-# 2. create the solution and wire up the projects
-dotnet new sln -n PortfolioAnalytics
-dotnet sln add src/PortfolioAnalytics.Api/PortfolioAnalytics.Api.csproj
-dotnet sln add tests/PortfolioAnalytics.Tests/PortfolioAnalytics.Tests.csproj
+## 🛠️ Stack I ship with
 
-# 3. create the initial EF Core migration (this is the real EF schema)
-dotnet ef migrations add InitialCreate \
-  --project src/PortfolioAnalytics.Api \
-  --startup-project src/PortfolioAnalytics.Api
+**ML / Data** · Python · scikit-learn · NLP (TF-IDF, Word2Vec, GloVe) · RAG · LangChain · ChromaDB · embeddings · pandas
+**Backend & APIs** · FastAPI · Node.js · Express.js · REST APIs · Celery · Redis
+**Databases** · PostgreSQL · MySQL · MongoDB
+**Cloud & DevOps** · AWS (S3, Lambda, SQS, DynamoDB, EKS) · Docker · CI/CD · Git
+**Testing** · pytest · JUnit · Jest
 
-# 4. run the API (applies the migration + seeds a sample portfolio on startup)
-dotnet run --project src/PortfolioAnalytics.Api
-```
+---
 
-Then open the Swagger UI at the URL it prints (e.g. http://localhost:5xxx/swagger)
-and call:
+## 🚀 What I've built
 
-- `GET /api/portfolios` - list portfolios
-- `GET /api/portfolios/1/analytics` - market value, P/L, return %, allocation
-- `POST /api/portfolios` and `POST /api/portfolios/1/positions` - add your own
+| Project | What it does | Stack |
+|---------|--------------|-------|
+| 🤖 **[DocPilot](https://github.com/shishirreddyyk/docpilot)** | RAG document assistant with semantic search + a Q/A API. Eval harness caught a silent embedding-model deprecation and I fixed retrieval end to end. | Python, LangChain, ChromaDB, FastAPI |
+| 🔌 **[MCP DocPilot Server](https://github.com/shishirreddyyk/mcp-docpilot-server)** | MCP server exposing DocPilot retrieval over stdio + streamable-HTTP, swappable embedding backend. | FastMCP, ChromaDB, Python |
+| 🩺 **[clinical-genai-service](https://github.com/shishirreddyyk/clinical-genai-service)** | GenAI service over the Anthropic API, backed by a JUnit test suite. | Java 17, Spring Boot, Anthropic API |
+| ☁️ **[CloudStream](https://github.com/shishirreddyyk/cloudstream)** | Event-driven serverless pipeline fanning records through AWS. | S3, Lambda, SQS, DynamoDB |
+| 👁️ **[YOLO Detect API](https://github.com/shishirreddyyk/yolo-detect-api)** | Object-detection inference behind a FastAPI endpoint. | FastAPI, YOLOv8, Python |
 
-## Measure answer quality (run the tests)
+Also: as a full-stack intern at TeckTown I cut redundant API calls ~40% with request batching and caching, brought down PostgreSQL query latency with index tuning, and shipped a React/TypeScript component library the team reused across features.
 
-```bash
-dotnet test
-```
+---
 
-This runs the xUnit suite against a real SQLite database and checks the analytics
-math (market value, P/L, return %, allocation). Paste the `Passed!` line back to
-update the resume metric with the real test count.
+## 🏅 Certifications
 
-## Swap to SQL Server (gets you the SQL Server keyword - honestly)
+Anthropic Academy — AI Fluency: Framework & Foundations · Anthropic Academy — Claude 101 · Salesforce Certified Platform Developer · Data Science with Python (Bootcamp)
 
-The data layer is provider-agnostic. To run on SQL Server:
+---
 
-1. Add the provider: `dotnet add src/PortfolioAnalytics.Api package Microsoft.EntityFrameworkCore.SqlServer`
-2. In `Program.cs`, change `options.UseSqlite(...)` to `options.UseSqlServer(...)`
-   and point the connection string at your SQL Server instance.
-3. Re-run the migration and start the app. No other code changes.
+## 💬 Let's connect
 
-Once you have actually run it on SQL Server, "SQL Server" is a real, defensible line.
+[LinkedIn](https://linkedin.com/in/shishirreddyy) · SaiShishirKoppula@my.unt.edu
 
-## Project layout
-
-```
-portfolio-analytics-api/
-  src/PortfolioAnalytics.Api/
-    Program.cs              # DI, DbContext registration, Swagger, migrate + seed
-    Models/                 # Portfolio, Position, AssetClass
-    Data/                   # AppDbContext (EF Core), DbSeeder
-    Dtos/                   # request/response records
-    Services/               # AnalyticsService - the portfolio math
-    Controllers/            # Portfolios + Positions REST endpoints
-  tests/PortfolioAnalytics.Tests/
-    AnalyticsServiceTests.cs # xUnit, real SQLite, checks the analytics
-  Dockerfile                 # multi-stage build -> runnable container image
-```
-
-## Resume bullets (fill the test count in after you run `dotnet test`)
-
-- **Portfolio Analytics API - ASP.NET Core 8, Entity Framework Core, SQL**
-  * Built a REST API for investment portfolios and positions (C#, ASP.NET Core 8,
-    EF Core 8) with a relational schema, migrations, and a service layer that
-    computes market value, unrealized P/L, return %, and allocation by asset class
-  * Modeled the domain with EF Core (one-to-many portfolios/positions, decimal
-    precision, cascade delete) and kept the data layer provider-agnostic -
-    SQLite locally, SQL Server with a one-line swap
-  * Wrote __ xUnit tests against a real SQLite database covering the analytics
-    math; documented the API with Swagger and containerized it with Docker
+*Based in Texas · Open to ML Engineer, Backend & ML-adjacent SWE roles. If you're building something hard and need someone who actually ships, let's talk.*
